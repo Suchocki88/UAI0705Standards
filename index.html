@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 7.5 Standards Alignment - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.95;
+            margin-bottom: 5px;
+        }
+        .header .lesson-info {
+            font-size: 0.95em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        .content {
+            padding: 30px;
+        }
+        .intro {
+            background: #e8f4f8;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+            margin-bottom: 30px;
+        }
+        .standards-selector {
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .standards-selector label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .standards-selector select:hover {
+            border-color: #764ba2;
+        }
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .standards-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+        .standard-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .standard-section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #9c27b0;
+        }
+        .standard-code {
+            font-weight: 600;
+            color: #764ba2;
+            font-family: 'Courier New', monospace;
+        }
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 12px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 3px solid #4caf50;
+        }
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Standards Alignment</h1>
+            <div class="subtitle">Lesson 7.5: Misinformation in the AI Age</div>
+            <div class="lesson-info">Chapter 7: AI in Media | Discussion Day | Information Ecosystem Analysis</div>
+        </header>
+
+        <div class="content">
+            <div class="intro">
+                <strong>Lesson Overview:</strong> Students examine the ecosystem that produces and spreads misinformation, understanding financial incentives, amplification mechanisms, and the strategic use of AI-generated content. The lesson traces the "channel explosion" from four television networks to millions of content sources, explaining how this shift enabled echo chambers. Students analyze different misinformation actors (profit-motivated, state-sponsored, ideologically-driven) through tiered discussions, then examine the "cost asymmetry" problem: misinformation is cheap to create but expensive to debunk. The lesson connects AI's capabilities (fluent text, realistic media) and limitations (no truth verification) to explain why AI is "the perfect misinformation tool." A side note explores the democratization question—what becomes valuable when anyone can produce professional content?
+            </div>
+
+            <div class="standards-selector">
+                <label for="standards-dropdown">Select Standards Framework:</label>
+                <select id="standards-dropdown" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <!-- Texas TEKS -->
+            <div id="texas" class="standards-content">
+                <div class="standard-section">
+                    <h2>Texas Essential Knowledge and Skills (TEKS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.5 addresses social studies, English language arts, and technology standards through analysis of media ecosystems, information evaluation, and civic engagement with misinformation challenges.
+                    </div>
+                    
+                    <h3>Social Studies - Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.113.44.c.19</div>
+                        <div class="standard-description">Evaluate the role of the media in American political life.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students evaluate media's role through the "channel explosion" analysis—from four networks requiring mass appeal to millions of sources enabling niche content and echo chambers. They examine how algorithmic amplification affects political discourse.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.113.44.c.20</div>
+                        <div class="standard-description">Analyze the impact of political changes brought about by individuals, political parties, interest groups, or the media.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students analyze how different actors (profit-motivated, state-sponsored, ideologically-driven) use misinformation for political impact, and how AI amplifies these effects.</div>
+                    </div>
+                    
+                    <h3>English Language Arts - Grade 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.110.36.b.1</div>
+                        <div class="standard-description">Engage in meaningful and respectful discourse by listening actively, responding appropriately, and adjusting communication.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Tiered discussions require students to engage respectfully with complex, potentially divisive topics—analyzing misinformation systems without partisan attacks.</div>
+                    </div>
+                    
+                    <h3>Technology Applications</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">TECH.126.12.c.5</div>
+                        <div class="standard-description">Analyze and evaluate the social and ethical impact of technology.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students analyze AI's social impact on information quality—how AI capabilities (fluent text, realistic media) serve misinformation while AI limitations (no truth verification) can't prevent it.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- California Standards -->
+            <div id="california" class="standards-content">
+                <div class="standard-section">
+                    <h2>California State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.5 addresses history-social science and English language arts standards through media literacy, civic engagement, and critical analysis of information systems.
+                    </div>
+                    
+                    <h3>History-Social Science</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">HSS.12.8.3</div>
+                        <div class="standard-description">Explain the role of the media in a democratic society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students examine media's evolving role through the channel explosion—how the shift from mass media to fragmented sources affects democratic discourse, and how AI-enabled misinformation challenges informed citizenship.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">HSS.12.2.4</div>
+                        <div class="standard-description">Evaluate how changes in technology and the economy affect individual citizens.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students evaluate how technological changes (social media, AI content generation) affect citizens' ability to access reliable information and participate in democracy.</div>
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions with diverse partners.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Tiered discussions require collaborative analysis of complex misinformation scenarios, building on others' ideas while navigating potentially sensitive topics.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Florida Standards -->
+            <div id="florida" class="standards-content">
+                <div class="standard-section">
+                    <h2>Florida B.E.S.T. Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.5 addresses civics and English language arts standards through analysis of media's role in democracy and evaluation of information sources.
+                    </div>
+                    
+                    <h3>Civics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.912.CG.2.8</div>
+                        <div class="standard-description">Explain the impact of media, individuals, and interest groups on monitoring and influencing government.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students explain how different actors use misinformation to influence government and public opinion, and how AI amplifies this influence at unprecedented scale.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.912.CG.2.3</div>
+                        <div class="standard-description">Analyze the influence of special interest groups on the political process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students analyze how various actors (profit-motivated, state-sponsored, ideologically-driven) influence political processes through misinformation campaigns enabled by AI.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELA.11.C.4.1</div>
+                        <div class="standard-description">Conduct research to answer a question, drawing on multiple sources and evaluating their credibility.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students learn why evaluating source credibility is increasingly difficult—the cost asymmetry problem and AI's ability to generate convincing but false content at scale.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New York Standards -->
+            <div id="newyork" class="standards-content">
+                <div class="standard-section">
+                    <h2>New York State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.5 addresses social studies and English language arts standards through media analysis and collaborative discussion.
+                    </div>
+                    
+                    <h3>Social Studies Practices</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSP.A.2</div>
+                        <div class="standard-description">Recognize, analyze, and evaluate dynamics of historical and/or social change.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students analyze the historical change in media landscape—from four channels to millions of sources—and evaluate how this dynamic shift enables misinformation and echo chambers.</div>
+                    </div>
+                    
+                    <h3>English Language Arts - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Tiered discussions require effective collaboration—analyzing misinformation actors, comparing strategies, and synthesizing insights across the class.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11-12R7</div>
+                        <div class="standard-description">Analyze how different media portray the same subject.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students analyze how the same information might be portrayed differently by profit-motivated, state-sponsored, and ideologically-driven sources—each with different goals and strategies.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pennsylvania Standards -->
+            <div id="pennsylvania" class="standards-content">
+                <div class="standard-section">
+                    <h2>Pennsylvania Academic Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.5 addresses civics and speaking/listening standards through analysis of media's role in democracy.
+                    </div>
+                    
+                    <h3>Civics and Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">5.1.12.E</div>
+                        <div class="standard-description">Analyze how the media influences society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students analyze media's societal influence through multiple lenses: the business model (sensational content drives clicks), algorithmic amplification, and AI-enabled content generation at scale.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">5.2.12.D</div>
+                        <div class="standard-description">Evaluate and demonstrate what makes competent and responsible citizens.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students evaluate what responsible citizenship requires in an information environment flooded with misinformation—understanding that individual detection skills are necessary but insufficient.</div>
+                    </div>
+                    
+                    <h3>Speaking and Listening</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.6.11-12.A</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Tiered discussions require effective participation—analyzing case studies, comparing actor types, and synthesizing understanding of systemic challenges.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Illinois Standards -->
+            <div id="illinois" class="standards-content">
+                <div class="standard-section">
+                    <h2>Illinois Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.5 addresses social science inquiry and civics standards through analysis of media ecosystems and democratic participation.
+                    </div>
+                    
+                    <h3>Social Science Inquiry Skills</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.IS.5.9-12</div>
+                        <div class="standard-description">Identify evidence that draws information from multiple sources to support claims.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students learn why identifying reliable evidence is increasingly difficult—AI can generate convincing content from no factual basis, and the cost asymmetry means misinformation proliferates faster than corrections.</div>
+                    </div>
+                    
+                    <h3>Civics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.CV.1.9-12</div>
+                        <div class="standard-description">Distinguish the rights, roles, and responsibilities of individuals and institutions in the political process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Tier 3 discussion explicitly addresses responsibilities: What roles should platforms, governments, and individuals each play in addressing misinformation?</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SS.CV.6.9-12</div>
+                        <div class="standard-description">Describe how political parties, the media, and public interest groups both influence and reflect social and political interests.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students describe how media both reflects and shapes political interests—the echo chamber effect where audiences choose content confirming their beliefs, and that content further reinforces those beliefs.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ohio Standards -->
+            <div id="ohio" class="standards-content">
+                <div class="standard-section">
+                    <h2>Ohio's Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.5 addresses social studies and English language arts standards through media literacy and collaborative inquiry.
+                    </div>
+                    
+                    <h3>American Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOV.16</div>
+                        <div class="standard-description">Analyze how the media influence the political process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students analyze media's political influence through the channel explosion, algorithmic amplification, and AI-enabled misinformation—understanding how each layer compounds the challenge.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Tiered discussions require collaborative analysis of misinformation scenarios, with students building on each other's insights during group synthesis.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and evidence clearly and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Group synthesis requires students to present findings from tiered discussions clearly—explaining patterns across actor types and implications of cost asymmetry.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Georgia Standards -->
+            <div id="georgia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Georgia Standards of Excellence</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.5 addresses civics and English language arts standards through media analysis and collaborative discussion.
+                    </div>
+                    
+                    <h3>Civics/Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSCG13</div>
+                        <div class="standard-description">Demonstrate knowledge of the operation of the media in a democratic society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students demonstrate knowledge of media operations through analysis of business models (sensational content → clicks → revenue), algorithmic amplification, and the cost asymmetry problem.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12SL1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions with diverse partners.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Tiered discussions require effective collaboration—analyzing misinformation ecosystems, comparing actor motivations, and synthesizing insights about systemic challenges.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">ELAGSE11-12SL4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly and concisely.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Group synthesis requires clear presentation of findings—explaining how different actor types operate and how AI amplifies the misinformation problem.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- North Carolina Standards -->
+            <div id="northcarolina" class="standards-content">
+                <div class="standard-section">
+                    <h2>North Carolina Standard Course of Study</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.5 addresses civics and English language arts standards through media literacy and collaborative inquiry.
+                    </div>
+                    
+                    <h3>Civics and Economics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CE.C&G.4.4</div>
+                        <div class="standard-description">Analyze the role of the media in politics.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students analyze media's political role through historical lens (channel explosion) and technological lens (AI-enabled misinformation), understanding how both shape political discourse.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Tiered discussions require effective collaboration on sensitive topics—analyzing misinformation systems without partisan attacks.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">RI.11-12.7</div>
+                        <div class="standard-description">Integrate and evaluate multiple sources of information presented in different media or formats.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students learn why integrating and evaluating sources is challenging: the cost asymmetry, algorithmic amplification, and AI's ability to generate convincing misinformation at scale.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Michigan Standards -->
+            <div id="michigan" class="standards-content">
+                <div class="standard-section">
+                    <h2>Michigan Merit Curriculum Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.5 addresses social studies and English language arts standards through media analysis and civic engagement.
+                    </div>
+                    
+                    <h3>Civics</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">C3.3.1</div>
+                        <div class="standard-description">Explain how the media can influence public agenda, opinion, and policy.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students explain media influence through multiple mechanisms: algorithmic amplification of engaging content, echo chambers reinforcing existing beliefs, and AI-enabled misinformation shaping opinion at scale.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Tiered discussions require collaborative analysis of complex misinformation scenarios, building on peers' ideas while navigating potentially sensitive topics.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.4</div>
+                        <div class="standard-description">Present information clearly, concisely, and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Group synthesis requires clear presentation of discussion findings—patterns across actor types, implications of cost asymmetry, and connections to AI capabilities.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Virginia Standards -->
+            <div id="virginia" class="standards-content">
+                <div class="standard-section">
+                    <h2>Virginia Standards of Learning</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.5 addresses government and English standards through media analysis and collaborative discussion.
+                    </div>
+                    
+                    <h3>Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOVT.14</div>
+                        <div class="standard-description">The student will apply social science skills to understand the process by which public policy is made.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students understand how misinformation affects public policy formation—different actors using AI-enabled content to shape public opinion and influence policy outcomes.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">GOVT.8</div>
+                        <div class="standard-description">The student will apply social science skills to understand the role of media in political life.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students understand media's political role through historical analysis (channel explosion) and contemporary analysis (algorithmic amplification, AI-enabled misinformation).</div>
+                    </div>
+                    
+                    <h3>English</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">11.1</div>
+                        <div class="standard-description">The student will make planned oral presentations independently and in small groups.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Group synthesis requires students to present discussion findings orally—explaining patterns, implications, and connections to the broader misinformation ecosystem.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Washington Standards -->
+            <div id="washington" class="standards-content">
+                <div class="standard-section">
+                    <h2>Washington State Learning Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.5 addresses social studies and English language arts standards through media literacy and civic engagement.
+                    </div>
+                    
+                    <h3>Social Studies Skills</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSS1.9-12</div>
+                        <div class="standard-description">Analyze positions and evidence supporting an issue or event.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students analyze how different actors (profit-motivated, state-sponsored, ideologically-driven) position misinformation and what "evidence" they offer, understanding why analysis is increasingly difficult with AI-generated content.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SSS3.9-12</div>
+                        <div class="standard-description">Deliberate public issues.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Tier 3 discussions address public issues directly: What responsibilities do platforms, governments, and individuals have? How should society respond to misinformation?</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Tiered discussions require effective collaboration—analyzing misinformation ecosystems while navigating potentially sensitive political territory.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mississippi Standards -->
+            <div id="mississippi" class="standards-content">
+                <div class="standard-section">
+                    <h2>Mississippi College and Career Readiness Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.5 addresses social studies and English language arts standards through media analysis and collaborative inquiry.
+                    </div>
+                    
+                    <h3>U.S. Government</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">USG.5.3</div>
+                        <div class="standard-description">Analyze the influence of the media on political life.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students analyze media influence through historical (channel explosion), economic (ad revenue model), technological (algorithmic amplification), and AI lenses—understanding how each compounds political impact.</div>
+                    </div>
+                    
+                    <h3>English Language Arts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in collaborative discussions with diverse partners.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Tiered discussions require collaborative analysis of misinformation scenarios, building on peers' insights during group synthesis.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Group synthesis requires clear presentation of discussion findings—explaining actor types, cost asymmetry, and AI's role in amplifying misinformation.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Core Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - English Language Arts</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.5 addresses speaking/listening and reading informational text standards through collaborative discussion and critical analysis of media systems.
+                    </div>
+                    
+                    <h3>Speaking and Listening Standards - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1</div>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Tiered discussions require effective collaboration—students analyze misinformation scenarios in small groups, build on each other's ideas, and synthesize findings as a class.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.A</div>
+                        <div class="standard-description">Come to discussions prepared, having read and researched material under study.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students engage with substantial content about misinformation ecosystems before discussions—channel explosion, business models, algorithmic amplification—enabling informed participation.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.1.D</div>
+                        <div class="standard-description">Respond thoughtfully to diverse perspectives; synthesize comments, claims, and evidence made on all sides of an issue.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Tiered discussions require synthesizing perspectives on complex issues—different actor types, tradeoffs between media systems, responsibilities of platforms and individuals.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.SL.11-12.4</div>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Group synthesis requires students to present discussion findings clearly—patterns across actor types, implications of cost asymmetry, connections to AI capabilities.</div>
+                    </div>
+                    
+                    <h3>Reading Standards for Informational Text - Grades 11-12</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">CCSS.ELA-LITERACY.RI.11-12.7</div>
+                        <div class="standard-description">Integrate and evaluate multiple sources of information presented in different media or formats in order to address a question or solve a problem.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students learn why integrating and evaluating multiple sources is increasingly difficult—cost asymmetry means misinformation proliferates faster than corrections, and AI can generate convincing content at scale.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISTE Standards -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.5 strongly aligns with ISTE standards for digital citizenship, knowledge construction, and global collaboration.
+                    </div>
+                    
+                    <h3>2. Digital Citizen</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.2.a</div>
+                        <div class="standard-description">Students cultivate and manage their digital identity and reputation and are aware of the permanence of their actions in the digital world.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students understand how sharing misinformation—even unknowingly—contributes to the amplification problem. Awareness of how content spreads informs their digital behavior.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.2.b</div>
+                        <div class="standard-description">Students engage in positive, safe, legal, and ethical behavior when using technology.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Understanding misinformation ecosystems enables ethical technology use—recognizing when content is designed to manipulate rather than inform, and choosing not to amplify it.</div>
+                    </div>
+                    
+                    <h3>3. Knowledge Constructor</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.3.b</div>
+                        <div class="standard-description">Students evaluate the accuracy, perspective, credibility, and relevance of information, media, data, or other resources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students learn why evaluating credibility is increasingly challenging—AI generates convincing content, cost asymmetry floods the zone with misinformation, and algorithms amplify engaging content regardless of truth.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.3.c</div>
+                        <div class="standard-description">Students curate information from digital resources using a variety of tools and methods.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students understand why curation is difficult in the current environment—and why individual detection skills, while valuable, cannot solve a structural problem.</div>
+                    </div>
+                    
+                    <h3>7. Global Collaborator</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.7.c</div>
+                        <div class="standard-description">Students contribute constructively to project teams.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Tiered discussions require constructive contribution—analyzing complex misinformation scenarios collaboratively, building on peers' insights, navigating sensitive topics respectfully.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1.7.d</div>
+                        <div class="standard-description">Students explore local and global issues and use collaborative technologies to work with others to investigate solutions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Misinformation is a global issue affecting democratic societies worldwide. Students explore causes and collaboratively investigate what responses might address the structural problem.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSTA Standards -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.5 aligns with CSTA standards addressing AI capabilities, impacts of computing, and societal implications of technology.
+                    </div>
+                    
+                    <h3>Algorithms and Programming (AP)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-AP-08</div>
+                        <div class="standard-description">Describe how artificial intelligence drives many software and physical systems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students describe how AI drives misinformation systems—generating content at scale, creating realistic media, enabling personalized targeting—and how AI's limitations (no truth verification) compound the problem.</div>
+                    </div>
+                    
+                    <h3>Impacts of Computing (IC)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students evaluate AI's societal impact on information quality—economic (ad revenue model rewards engagement over truth), social (echo chambers, eroded trust), cultural (democratization of content creation).</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-25</div>
+                        <div class="standard-description">Evaluate computational artifacts to maximize their beneficial effects and minimize harmful effects on society.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students evaluate AI content generation tools—understanding that maximizing benefits while minimizing harms requires systemic responses, not just individual vigilance.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3B-IC-27</div>
+                        <div class="standard-description">Predict how computational innovations that have transformed the world might impact diverse populations differently.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students consider how AI-enabled misinformation impacts different populations—some more vulnerable to manipulation, some with fewer resources to verify information, some targeted by specific disinformation campaigns.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 7.5 strongly aligns with C3 Framework standards for civic engagement, evaluating sources, and communicating conclusions about complex social issues.
+                    </div>
+                    
+                    <h3>Dimension 1: Developing Questions and Planning Inquiries</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.1.9-12</div>
+                        <div class="standard-description">Explain how a question reflects an enduring issue in the field.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> The lesson addresses enduring questions about media, democracy, and truth: How does information quality affect democratic participation? What happens when anyone can produce convincing content? Who should be responsible for information quality?</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D1.2.9-12</div>
+                        <div class="standard-description">Explain points of agreement and disagreement experts have about interpretations and applications of disciplinary concepts.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Tier 3 discussions surface disagreements: Was the four-channel system better or worse? What responsibilities should platforms have? How should we weigh free expression against information quality?</div>
+                    </div>
+                    
+                    <h3>Dimension 2: Applying Disciplinary Concepts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.3.9-12</div>
+                        <div class="standard-description">Analyze the impact of constitutionally protected rights on representative government.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students implicitly consider how free speech protections intersect with misinformation challenges—why "just regulate it" isn't simple, and why the problem requires approaches beyond government action.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Civ.10.9-12</div>
+                        <div class="standard-description">Analyze the role of citizens in the U.S. political system, with attention to the definition of "citizen" and expansion of participation.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students analyze what informed citizenship requires in an environment flooded with misinformation—and why individual detection skills, while necessary, cannot solve a structural problem.</div>
+                    </div>
+                    
+                    <h3>Dimension 3: Evaluating Sources and Using Evidence</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.1.9-12</div>
+                        <div class="standard-description">Gather relevant information from multiple sources representing a wide range of views.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students learn why gathering reliable information is increasingly difficult—AI generates convincing content, algorithms amplify engaging content regardless of truth, and cost asymmetry means corrections can't keep up.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.2.9-12</div>
+                        <div class="standard-description">Evaluate the credibility of a source by examining how experts value the source.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students understand why traditional credibility evaluation is challenged—AI can generate "expert-sounding" content, and the channel explosion means no shared standards for source quality.</div>
+                    </div>
+                    
+                    <h3>Dimension 4: Communicating Conclusions and Taking Informed Action</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.1.9-12</div>
+                        <div class="standard-description">Construct arguments using precise and knowledgeable claims, with evidence from multiple sources.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Tiered discussions require students to construct arguments about misinformation causes, actor motivations, and potential responses—using evidence from the lesson and their own analysis.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.6.9-12</div>
+                        <div class="standard-description">Use disciplinary and interdisciplinary lenses to understand characteristics and causes of local, regional, and global problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students use economic (ad revenue model), historical (channel explosion), technological (AI capabilities), and civic (democratic participation) lenses to understand misinformation as a global problem.</div>
+                    </div>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D4.7.9-12</div>
+                        <div class="standard-description">Assess options for individual and collective action to address local, regional, and global problems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 7.5 Alignment:</strong> Students assess options: individual detection skills (necessary but insufficient), platform responsibility, government action, collective media literacy. The lesson emphasizes that structural problems require structural responses.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- End content -->
+    </div><!-- End container -->
+    
+    <script>
+        function showStandards(value) {
+            // Hide all standards content
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected standards
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
